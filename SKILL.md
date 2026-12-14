@@ -1,29 +1,14 @@
 ---
 name: nnwork-dingtalk-branding
-description: Audit and align web frontend copy with the 新网办公（NNwork）brand when the underlying integration still uses DingTalk APIs, SDKs, identifiers, routes, or protocols. Use for NNwork UI naming migrations and regressions; do not use to rename backend contracts or replace DingTalk as the technical provider.
+description: 审查或迁移新网办公（NNwork）前端品牌文案，保留钉钉平台技术契约。适用于品牌替换和回归检查。
 ---
 
-# NNwork DingTalk Branding
+# 新网办公前端品牌
 
-Present the employee-facing product as “新网办公” while preserving the DingTalk names required by the underlying platform.
+员工可见的产品名用“新网办公”。按任务范围处理标题、按钮、提示与报错、占位、弹窗、无障碍标签和前端兜底文案。审查请求只列出问题。历史记录和截图仅在明确要求时修改。
 
-## Workflow
+保留底层钉钉 API 主机、SDK、路由、URI 协议、provider 值、环境变量、代码标识、数据库字段、持久化值和资源文件名。文案与 UserID、unionId、JSAPI 等混用时查[术语](references/terminology.md)。只有技术标识容易被误改时才补边界注释。
 
-1. Read the target repository instructions and identify its frontend entrypoints, generated pages, cache-version mechanism, and static contract tests.
-2. Run `scripts/audit_frontend_brand.py <frontend-root>` to inventory the legacy brand. Treat the output as an audit list, not an authorization to perform a global replacement.
-3. Classify every hit:
-   - Replace user-visible titles, buttons, help text, placeholders, validation text, dialogs, accessibility labels, and frontend fallbacks with “新网办公”.
-   - Preserve API hosts, SDK names, routes, URI schemes, provider values, environment variables, function/class names, database fields, persisted values, and asset filenames containing `DingTalk` or `dingtalk`.
-   - Keep historical records and screenshots unchanged unless the user explicitly includes them.
-4. Add a concise comment at each important integration boundary. State that “新网办公（NNwork）” is the UI brand and the implementation still uses 钉钉开放平台, so technical identifiers must retain their original names.
-5. Update frontend cache versions and static contract tests when the repository requires them. Do not introduce runtime string-replacement logic to mask backend copy.
-6. Run syntax checks for every changed frontend file, relevant tests, the repository's normal verification command, and the audit script again. Report any remaining legacy-brand hits and why each is allowed.
+品牌修改不授权变更后端、数据结构、权限、身份、通知、部署或生产数据。后端返回的旧文案若超出范围，指出来源，避免运行时全局替换。
 
-Read [references/terminology.md](references/terminology.md) before editing when a hit mixes user copy with platform terminology such as UserID, unionId, JSAPI, or provider values.
-
-## Boundaries
-
-- Brand wording changes do not authorize API, schema, identity, permission, notification, deployment, or production-data changes.
-- Do not rename technical contracts merely to eliminate search results.
-- If backend-generated text remains visible but backend changes are out of scope, report that limitation instead of adding frontend interception logic.
-- Keep the change minimal and preserve the target repository's existing language and encoding.
+全面盘点或回归时可用 `python scripts/audit_frontend_brand.py <frontend-root>` 定位候选。按语义区分展示文案和技术契约，局部修改可定向检查。按仓库约定更新缓存版本、契约测试并验证受影响界面，说明仍可见的旧称或需要保留的技术用法。
